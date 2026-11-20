@@ -1,0 +1,8 @@
+// Active: 1795126008448@@cluster0.q2zjqvg.mongodb.net@443@teste
+db("teste").collection("aula").find(
+    {},
+    {
+        nome: 1,
+        idade: 0
+    }
+)

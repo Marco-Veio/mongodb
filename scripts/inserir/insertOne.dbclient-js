@@ -1,0 +1,7 @@
+// Active: 1795126008448@@cluster0.q2zjqvg.mongodb.net@443@teste
+db("teste").collection("aula").insertOne(
+    {
+        nome: "Marco",
+        idade: 28
+    }
+)
