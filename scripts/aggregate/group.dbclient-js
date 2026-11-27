@@ -1,0 +1,30 @@
+// Active: 1795561292639@@cluster0.iibyxjv.mongodb.net@443@teste
+db("teste").collection("aula").aggregate([
+  {
+    $group: {
+      _id: "$idade",
+      total: { $sum: 1 },
+      pessoas: { $push: "$$ROOT" }
+    }
+  }
+])
+
+db("teste").collection("aula").aggregate([
+  {
+    $group: {
+      _id: {
+        $cond: {
+          if: {
+            $regexMatch: {
+              input: "$nome",
+              regex: "ar"
+            }
+          },
+          then: "Com AR",
+          else: "Sem AR"
+        }
+      },
+      mediaIdade: { $avg: "$idade" }
+    }
+  }
+])

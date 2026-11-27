@@ -1,0 +1,19 @@
+// Active: 1795561292639@@cluster0.iibyxjv.mongodb.net@443@teste
+db("teste").collection("uc").aggregate([
+  {
+    $lookup: {
+      from: "aula",
+      localField: "professor",
+      foreignField: "_id",
+      as: "professor"
+    }
+  },
+  {
+    $lookup: {
+      from: "aula",
+      localField: "alunos",
+      foreignField: "_id",
+      as: "alunos"
+    }
+  }
+])
