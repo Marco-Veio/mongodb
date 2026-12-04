@@ -6,3 +6,9 @@ db("teste").collection("aula").find(
         idade: 0
     }
 )
+
+db("teste").collection("aula").find().project(
+    {
+        nome:1
+    }
+);
